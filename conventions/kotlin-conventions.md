@@ -79,7 +79,7 @@ The contract belongs to whoever needs it. An interface declared in the data laye
 - **Code that names a feature belongs to a feature**, even when others use it: to the domain of the feature that owns it, except the wire contract a server and its clients share (below).
 - **`core` holds generic tools only**, ones that would work unchanged for a feature that does not exist yet. It is split by role (`network`, `database`, `designsystem`), never `common` or `utils`, and imports no feature.
 
-When a Kotlin server and a Kotlin client share a repository, what both sides must agree on goes in a root `shared` module: the wire types in `contract/<feature>`, and the base they share (a result type, its errors) in `core/`. `shared` says who shares the code, `core` says what it is, so a tools package is never named `shared`. The client's features stay in the client's own multiplatform module, which then takes another name than `shared` (`composeApp`, as the Kotlin wizard names it): the server depends on the contract, never on the client's features.
+When a Kotlin server and a Kotlin client share a repository, what both sides must agree on goes in a root `shared` module: the wire types in `contract/<feature>`, and the base they share (a result type, its errors) in `core/`. `shared` says who shares the code, `core` says what it is, so a tools package is never named `shared`. The client's features stay in the client's own multiplatform module, which then takes another name than `shared` (`app`): the server depends on the contract, never on the client's features.
 
 ### Packages first, modules when needed
 
@@ -89,7 +89,7 @@ The boundaries are **packages** by default. A module costs a build file and long
 - **A second deployable** assembling the same features.
 - **A team**, whose feature internals the compiler should hide from the others (`internal`) rather than a test.
 
-Without modules, an architecture test (Konsist, ArchUnit) checks the import rules above. How many deployables a server has, and who owns which database schema, are project decisions recorded in an ADR.
+When review no longer suffices and modules are not required, an architecture test (Konsist, ArchUnit) checks the import rules above. How many deployables a server has, and who owns which database schema, are project decisions recorded in an ADR.
 
 ## Naming Rules
 
@@ -261,7 +261,7 @@ class IsValidWalkSpeedTest {
 Applies to Kotlin Multiplatform projects only.
 
 - **Targets**: Kotlin Multiplatform (KMP) targeting Android, iOS, and Desktop (JVM).
-- **Shared module**: every feature and every `core` package live in the multiplatform module; the platform modules hold only their entry points.
+- **Multiplatform module**: every feature and every `core` package live in the multiplatform module; the platform modules hold only their entry points.
 - **Local Database**: SQLDelight (when persistence is needed).
 - **Public API**: A public declaration of a shared module gets a KDoc when it has a contract its signature does not carry: a precondition, a thrown exception, the meaning of `null`, a unit, an invariant. A KDoc that only restates the name is a redundant comment (`coding-conventions.md` §4) and is left out.
 
