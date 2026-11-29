@@ -133,7 +133,7 @@ Because that section becomes the commit body, it has to stay true as the branch 
 
 ## 9. Architecture Decision Records (ADRs)
 
-For any change that significantly affects the data model, source format, or technical architecture, an **ADR must be created or updated before starting the implementation**.
+For any change that significantly affects the data model, source format, or technical architecture, an **ADR must be created, or updated while its decision is not yet implemented, before starting the implementation**.
 
 ADRs follow the naming convention `adr-###-kebab-case-title.md`. Creating the ADR in a dedicated commit (or early in the implementation PR) before the bulk of the implementation gives reviewers context and prevents costly rework.
 
