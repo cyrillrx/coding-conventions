@@ -67,7 +67,7 @@ A layer-first tree spreads each feature over every layer, and only review keeps 
 
 - **Domain**: Pure Kotlin. Contains entities, use cases, and the interfaces they depend on: the repositories, and any port a repository needs (a store, an API client). The errors its callers branch on are declared here too; a generic result or error type may come from `core`, and the feature declares its own cases. Independent of any framework, it imports neither the data layer nor the presentation layer. Its `inmemory` package holds the [in-memory implementations](#naming-in-memory-repositories).
 - **Data**: Implements the interfaces the domain declares. Repositories abstract the data sources. Return Kotlin `Flow` for reactive data streams and `suspend` functions for one-shot operations. Imports the domain and `core`, never the presentation layer.
-- **Presentation**: Reaches the data layer through the domain only, and never imports it. A ViewModel calls a use case when there is logic to hold (a rule, several repositories, another feature), and a repository otherwise: a use case that only forwards the call adds a class and no rule. Previews and ViewModel tests use the domain's `inmemory` implementations.
+- **Presentation**: Reaches the data layer through the domain only, and never imports it. A ViewModel calls a use case when there is logic to hold (a rule, several repositories, another feature), and a repository otherwise: a use case that only forwards the call adds a class and no rule. Previews and ViewModel tests use the domain's `inmemory` implementations. On a server, the presentation layer holds the HTTP routes and their handlers, and `main` starts the server instead of a navigation graph.
 - **`main`**: The composition root, which builds the data implementations and hands them over, and the navigation graph. It is the only code that imports every feature.
 
 The contract belongs to whoever needs it. An interface declared in the data layer either names a domain type, which makes the data layer define a contract only the domain uses, or invents a failure type of its own that the domain translates a second time. A ViewModel that reaches into the data layer ties the screen to a storage format, and puts logic out of reach of the domain tests.
@@ -261,7 +261,7 @@ class IsValidWalkSpeedTest {
 Applies to Kotlin Multiplatform projects only.
 
 - **Targets**: Kotlin Multiplatform (KMP) targeting Android, iOS, and Desktop (JVM).
-- **Multiplatform module**: every feature and every `core` package live in the multiplatform module; the platform modules hold only their entry points.
+- **Multiplatform module**: every feature and every `core` package of the app live in its multiplatform module; the platform modules hold only their entry points.
 - **Local Database**: SQLDelight (when persistence is needed).
 - **Public API**: A public declaration of a shared module gets a KDoc when it has a contract its signature does not carry: a precondition, a thrown exception, the meaning of `null`, a unit, an invariant. A KDoc that only restates the name is a redundant comment (`coding-conventions.md` §4) and is left out.
 
