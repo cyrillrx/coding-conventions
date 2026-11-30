@@ -95,7 +95,7 @@ When review no longer suffices and modules are not required, an architecture tes
 
 ### Naming modules
 
-Names of modules are **always lower case** (`app`). Multi-word names are discouraged, but when needed use **snake case** (`selection-store`). Do not prefix module names with a company name (e.g. `cz-app`).
+Names of modules are **always lower case** (`app`). Multi-word names are discouraged, but when needed use **kebab case** (`selection-store`). Do not prefix module names with a company name (e.g. `cz-app`).
 
 ### Naming packages
 
