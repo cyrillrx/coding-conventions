@@ -1,6 +1,6 @@
 # Kotlin Conventions
 
-This document details the style rules, idioms and testing guidelines for any Kotlin code: a JVM server, a Kotlin Multiplatform (KMP) library, or the multiplatform module of an app. The UI layer of an app follows the [Compose conventions](compose-conventions.md), which build on this document.
+This document details the style rules, idioms and testing guidelines for any Kotlin code: a JVM server, a Kotlin Multiplatform (KMP) library, or any module of an app. The UI layer of an app follows the [Compose conventions](compose-conventions.md), which build on this document.
 
 It builds on [Kotlin's coding conventions](https://kotlinlang.org/docs/reference/coding-conventions.html) and the general [Clean Code principles](coding-conventions.md).
 
@@ -261,7 +261,7 @@ class IsValidWalkSpeedTest {
 Applies to Kotlin Multiplatform projects only.
 
 - **Targets**: Kotlin Multiplatform (KMP) targeting Android, iOS, and Desktop (JVM).
-- **Multiplatform module**: every feature and every `core` package of the app live in its multiplatform module; the platform modules hold only their entry points.
+- **Multiplatform module**: the app's features and its own `core` packages live in its multiplatform module, and the platform modules hold only their entry points; a generic tool one target requires gets a module of its own (see [Packages first, modules when needed](#packages-first-modules-when-needed)).
 - **Local Database**: SQLDelight (when persistence is needed).
 - **Public API**: A public declaration of the multiplatform module, or of `shared`, gets a KDoc when it has a contract its signature does not carry: a precondition, a thrown exception, the meaning of `null`, a unit, an invariant. A KDoc that only restates the name is a redundant comment (`coding-conventions.md` §4) and is left out.
 
