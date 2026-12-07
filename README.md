@@ -11,6 +11,7 @@ Coding conventions and collaboration guidelines, shared across projects. These d
 - [Code Review Loop](collaboration/code-review-loop.md): iterating review, triage and fix until a review leaves nothing to fix
 - [Prose Review](collaboration/prose-review.md): reviewing a prose document (ADR, PRD, spec, convention, guide, README, skill file) at the level of what it decides or prescribes, in one pass
 - [Pull Request Descriptions](collaboration/pull-request-descriptions.md): keeping a title and description true to the diff as the branch moves
+- [Repository Setup](collaboration/repository-setup.md): the forge settings a new repository needs once (squash-only merges, squash commit from the PR title and description)
 - [Project Audit](collaboration/project-audit.md): grading a project's health over time (scope, axes, severities, state and effort grades)
 
 ## Conventions
