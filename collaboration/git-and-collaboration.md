@@ -102,7 +102,7 @@ Do not include AI-generated attribution anywhere in the history or on the platfo
 
 All commit conventions above also apply to Pull Request titles and descriptions. The title and description must be written in **English**.
 
-**When squashing** commits before merging, do not leave the working commit list as the resulting commit description. Copy the PR's **Description section** into the resulting commit's body, and only that section: the other sections and the closing `Closes #N` lines stay on the PR.
+**When squashing** commits before merging, the resulting commit's body is the PR's **Description section**, and only that section. The [repository settings](repository-setup.md#merge-settings) pre-fill the body with the whole PR description: delete the other sections and the closing `Closes #N` lines, which stay on the PR.
 
 Because that section becomes the commit body, it has to stay true as the branch moves. [Pull Request Descriptions](pull-request-descriptions.md) covers how to keep a title and a description in line with their diff.
 
