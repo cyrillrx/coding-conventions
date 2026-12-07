@@ -18,7 +18,7 @@ collaboration/
   prose-review.md                      # Prose documents (ADRs, PRDs, specs, conventions, guides, skills) reviewed at the level of what they decide or prescribe, in one pass
   code-review-loop.md                  # Review → triage → fix rounds until a review leaves nothing to fix, and the status label
   pull-request-descriptions.md         # Keeping a PR title and description true to its diff as the branch moves
-  repository-setup.md                  # Forge settings applied once per repository: squash-only merges, squash commit from the PR
+  repository-setup.md                  # Applied once per repository: squash-only merge settings, Claude Code plugins in .claude/settings.json
   project-audit.md                     # Project health audit: scope, axes, audit severities, A–E state and effort grids
 conventions/
   coding-conventions.md                # Clean Code principles (all languages)
