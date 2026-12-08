@@ -11,7 +11,7 @@ Coding conventions and collaboration guidelines, shared across projects. These d
 - [Code Review Loop](collaboration/code-review-loop.md): iterating review, triage and fix until a review leaves nothing to fix
 - [Prose Review](collaboration/prose-review.md): reviewing a prose document (ADR, PRD, spec, convention, guide, README, skill file) at the level of what it decides or prescribes, in one pass
 - [Pull Request Descriptions](collaboration/pull-request-descriptions.md): keeping a title and description true to the diff as the branch moves
-- [Repository Setup](collaboration/repository-setup.md): the forge settings a new repository needs once (squash-only merges, squash commit from the PR title and description)
+- [Repository Setup](collaboration/repository-setup.md): the one-off setup of a new repository (squash-only merges with the squash commit from the PR, Claude Code plugins in its settings)
 - [Project Audit](collaboration/project-audit.md): grading a project's health over time (scope, axes, severities, state and effort grades)
 
 ## Conventions
@@ -68,29 +68,6 @@ One-off, from any project in Claude Code:
 /plugin install git-workflow@cyrillrx-conventions
 ```
 
-For a team project, commit this to the project's `.claude/settings.json` so the plugins install on trust:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "cyrillrx-conventions": {
-      "source": { "source": "github", "repo": "cyrillrx/coding-conventions" }
-    }
-  },
-  "enabledPlugins": {
-    "git-workflow@cyrillrx-conventions": true,
-    "kotlin-conventions@cyrillrx-conventions": true,
-    "compose-conventions@cyrillrx-conventions": true,
-    "coding-conventions@cyrillrx-conventions": true
-  },
-  "permissions": {
-    "allow": ["Read(~/.claude/plugins/cache/cyrillrx-conventions/**)"]
-  }
-}
-```
-
-Enable `compose-conventions` only in a project with screens: a server or a library leaves it out. The `permissions` rule lets the agent read the Kotlin and Compose conventions without a prompt: their hooks point to files in the plugin cache, outside the project folder. Without it, every session asks for that read, and a non-interactive `claude -p` run is refused it and works without the conventions.
-
-> **Heads up:** `enabledPlugins` installs and enables these plugins for anyone who trusts the project folder, without an explicit `/plugin install` prompt. Only commit this once your team is comfortable trusting `cyrillrx/coding-conventions` as a code source: the skills can run git and `gh` commands on contributors' machines.
+To share the plugins with every contributor, commit the marketplace to the project's settings instead, as [Repository Setup](collaboration/repository-setup.md#claude-code-plugins) describes.
 
 The plugins are **derived** from the convention docs and regenerated regularly, so they intentionally carry no version: a given install tracks the marketplace repo's `main` at the time `/plugin marketplace add` (or its auto-update) runs. Re-run `/plugin marketplace update cyrillrx-conventions` to pull the latest skills.
