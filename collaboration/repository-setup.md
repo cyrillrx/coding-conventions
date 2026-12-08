@@ -1,6 +1,6 @@
 # Repository Setup
 
-What a repository needs once, when it is created, for the other conventions to hold: apply it to every new repository, and check it on an existing one.
+What a repository needs once, when it is created, for the other conventions to hold: apply the merge settings to every new repository, and check them on an existing one. The Claude Code plugins are optional: commit them once the team trusts their source.
 
 ## Merge settings
 
