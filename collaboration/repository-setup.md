@@ -54,7 +54,7 @@ The conventions are published as a Claude Code plugin marketplace ([Claude Code 
 }
 ```
 
-- **`enabledPlugins`**: keep the plugins that match the stack. `kotlin-conventions` goes with Kotlin code, and `compose-conventions` only with a project that has screens: a server or a library leaves it out.
+- **`enabledPlugins`**: keep the plugins that match the stack. `kotlin-conventions` goes with Kotlin code, and `compose-conventions` only with a project that has screens: a server or a library leaves it out. `project-health` is not in it: add it to run `/audit`.
 - **`permissions`**: lets the agent read, without a prompt, the convention files the plugins' hooks point to, in the plugin cache, outside the project folder. Without it, every session asks for that read, and a non-interactive `claude -p` run is refused it and works without the conventions.
 
 > **Heads up:** `enabledPlugins` installs and enables these plugins for anyone who trusts the project folder, without an explicit `/plugin install` prompt. Only commit this once your team is comfortable trusting `cyrillrx/coding-conventions` as a code source: the skills can run git and `gh` commands on contributors' machines.
