@@ -30,14 +30,14 @@ These rules apply across all technologies (Kotlin, Rust, Go, etc.).
 ## 4. Comments
 
 - **A comment is an admission of failure**: It means the code could not express its intent on its own. Code tells the truth; comments drift and lie. The default is *no comment*.
-- **Validate a comment in two steps, in order**:
+- **Before keeping a comment, take two steps, in order**:
     1. **The deletion test**: Delete the comment and reread the code with its names, types and tests. If a reader would not misread it, the comment stays deleted. Judge from that reader, not from the author who has just written the code: an invariant that feels non-obvious while writing it is often already carried by a name, a guard or a test.
     2. **Make the code carry it**: If a reader would misread it, first change the code so the comment becomes redundant: a name, a type, a guard, an extracted function (`importAsNew(content)` rather than a KDoc saying that `import(content)` never overwrites). The comment stays only when the code genuinely cannot carry the meaning.
 - **When a comment earns its place, explain "Why", not "What"**: Capture business rules, non-obvious context, or unavoidable hacks, never a restatement of what the code does. Not every "why" needs stating: if the rationale doesn't matter, omit it.
 - **A "why" recorded elsewhere is not repeated**: When a spec (PRD, ADR) or a test name already states the rule, a comment duplicates it and drifts first.
 - **Show a magic number's derivation in code**: Build it from named constants (`(MAX_FILE_NAME_BYTES - MAX_SUFFIX_BYTES) / MAX_UTF8_BYTES_PER_UTF16_UNIT`) rather than explaining a bare `74` in a comment.
 - **Never describe behavior located elsewhere**: Don't reference how or where a symbol is used in other files; such comments rot the moment that code changes. Delete a stale comment rather than maintain it.
-- **Good Comments**: TODOs, legal headers, and public API contracts (KDoc/Rustdoc) that state what the signature cannot say rather than restate the name.
+- **Good Comments**: TODOs, legal headers, and public API contracts (KDoc/Rustdoc) that state what the signature cannot be made to say rather than restate the name.
 - **Bad Comments**: Redundant explanations, commented-out code (delete it, Git remembers), changelogs, cross-references to other files' state.
 
 ## 5. Error Handling
