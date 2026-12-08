@@ -263,7 +263,7 @@ Applies to Kotlin Multiplatform projects only.
 - **Targets**: Kotlin Multiplatform (KMP) targeting Android, iOS, and Desktop (JVM).
 - **Multiplatform module**: the app's features and its own `core` packages live in its multiplatform module, and the platform modules hold only their entry points; a generic tool one target requires gets a module of its own (see [Packages first, modules when needed](#packages-first-modules-when-needed)).
 - **Local Database**: SQLDelight (when persistence is needed).
-- **Public API**: A public declaration of the multiplatform module, or of `shared`, gets a KDoc when it has a contract its signature does not carry: a precondition, a thrown exception, the meaning of `null`, a unit, an invariant. A KDoc that only restates the name is a redundant comment (`coding-conventions.md` §4) and is left out.
+- **Public API**: A public declaration of the multiplatform module, or of `shared`, gets a KDoc only for a contract its signature does not carry and cannot be made to carry (`coding-conventions.md` §4): a precondition, a thrown exception, the meaning of `null`, a unit, an invariant. A KDoc that only restates the name is a redundant comment and is left out.
 
 ## CI & Policies
 
