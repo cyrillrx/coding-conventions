@@ -68,6 +68,6 @@ One-off, from any project in Claude Code:
 /plugin install git-workflow@cyrillrx-conventions
 ```
 
-For a project, commit the marketplace to its settings instead, as [Repository Setup](collaboration/repository-setup.md#claude-code-plugins) describes.
+To share the plugins with every contributor, commit the marketplace to the project's settings instead, as [Repository Setup](collaboration/repository-setup.md#claude-code-plugins) describes.
 
 The plugins are **derived** from the convention docs and regenerated regularly, so they intentionally carry no version: a given install tracks the marketplace repo's `main` at the time `/plugin marketplace add` (or its auto-update) runs. Re-run `/plugin marketplace update cyrillrx-conventions` to pull the latest skills.
