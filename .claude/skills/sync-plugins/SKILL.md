@@ -6,6 +6,7 @@ allowed-tools:
   - Read
   - Edit
   - Write
+  - Grep
   - Bash(git status:*)
   - Bash(git diff:*)
   - Bash(git ls-files:*)
