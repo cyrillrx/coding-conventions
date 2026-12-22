@@ -33,7 +33,7 @@ A ticket missing any of the three labels has not been triaged yet.
 
 Once the backlog has been ranked, order by `priority:*` label: [Backlog Prioritization](backlog-prioritization.md) weighs these scores against how many users each ticket reaches and against the roadmap. Before a ranking exists, or within one priority level, order by severity first, then complexity: a `severity:major` `complexity:S` comes before a `severity:major` `complexity:L`, and both before any `severity:minor`. Impact does not change the order; it tells who is waiting on the fix.
 
-On GitHub, `label:priority:p0` in the issue search gives the next items; without a ranking, `label:severity:major label:complexity:S` gives the quick wins.
+Once ranked, `docs/backlog-priorities.md` gives the next items, roadmap included, and `label:priority:p0` in the GitHub issue search lists the tickets among them; without a ranking, `label:severity:major label:complexity:S` gives the quick wins.
 
 ## 4. Setting up a repository
 
