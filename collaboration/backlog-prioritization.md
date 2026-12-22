@@ -23,7 +23,7 @@ The score orders items; its absolute value means nothing outside the backlog it 
 
 ## 2. Reach
 
-Reach is the share of active users who meet the item in a release cycle, on a 0 to 10 scale. It is read from the **project context** ([§7](#7-project-context)), which gives a reach per functional area: an item takes the reach of the area it touches.
+Reach is the share of active users who meet the item in a release cycle, on a 0 to 10 scale. It is read from the **project context** ([§7](#7-project-context)), which gives a reach per functional area: an item takes the reach of the area it touches, and an item that touches several takes the highest of their reaches. An item's reach never goes below 1, even where its area's is 0: a zero would cancel the score, and the item would never be weighed on its impact and effort.
 
 - A **user-facing item** takes the reach of its area. An area nobody uses today has a reach of 1, whatever its size.
 - A **new area** (a roadmap phase that does not exist yet) takes the reach its users are expected to have, and its confidence drops to 50 % at most.
