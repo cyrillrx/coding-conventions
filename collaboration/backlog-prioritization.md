@@ -56,7 +56,7 @@ The label column is a starting point, not the rule: severity scores the conseque
 
 Effort is in person-days and covers the test, the review and the verification, not just the edit.
 
-- A **ticket** takes it from its `complexity:*` label: `S` = 0.25, `M` = 1, `L` = 3. An `L` that is clearly larger is estimated in days instead.
+- A **ticket** takes it from its `complexity:*` label: `S` = 0.25, `M` = 1, `L` = 3: these are above the triage's minutes and hours because a ticket is its own PR, whose review, CI and merge set a floor whatever the edit. An `L` that is clearly larger is estimated in days instead.
 - A **roadmap item** has no label: estimate it in days, from its PRD when it has one. Without a PRD, its confidence is 50 % at most.
 
 ## 6. From score to priority
