@@ -95,7 +95,7 @@ The context is updated when usage changes, not at every ranking.
 
 A ranking scores every open ticket and every open roadmap item, then:
 
-1. writes the result to `docs/backlog-priorities.md`, replacing the previous one: one table ordered by score, with the four values, the score, the level and a short note per item, the batches, and the date and revision it was computed at. Git history keeps the earlier rankings;
+1. writes the result to `docs/backlog-priorities.md`, replacing the previous one: one table ordered by level, then by score within a level, with the four values, the score, the level and a short note per item, the batches, and the date and revision it was computed at. Git history keeps the earlier rankings;
 2. sets the `priority:*` label on each ticket, once the owner has reviewed the table.
 
 Rank again after a release, when the roadmap changes, or when the context does. Between two rankings, a new ticket waits for the next one, after every ranked ticket and without a `priority:*` label, except a `severity:blocker`, which is `priority:p0` at once.
