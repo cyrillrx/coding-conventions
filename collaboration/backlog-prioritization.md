@@ -102,9 +102,11 @@ Rank again after a release, when the roadmap changes, or when the context does. 
 
 ## 9. Setting up a repository
 
+Colours are one grey scale, darker for sooner, so a priority is never read as a severity:
+
 ```bash
-gh label create "priority:p0" --color b60205 --description "Next: the most value per day"
-gh label create "priority:p1" --color e67e22 --description "Soon"
-gh label create "priority:p2" --color fbca04 --description "When the area is next touched"
-gh label create "priority:p3" --color c5def5 --description "Not planned until something moves"
+gh label create "priority:p0" --color 000000 --description "Next: the most value per day"
+gh label create "priority:p1" --color 555555 --description "Soon"
+gh label create "priority:p2" --color 999999 --description "When the area is next touched"
+gh label create "priority:p3" --color dddddd --description "Not planned until something moves"
 ```
