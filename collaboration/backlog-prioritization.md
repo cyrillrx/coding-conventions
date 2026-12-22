@@ -33,15 +33,15 @@ Reach is the share of active users who meet the item in a release cycle, on a 0 
 
 Impact is what the item changes for each user it reaches.
 
-| Impact | Meaning                                                                                      | Usual label                        |
-|--------|----------------------------------------------------------------------------------------------|------------------------------------|
-| 3      | Crash, data loss or security hole on a common path; or the capability the product exists for | `severity:blocker`                 |
-| 2      | A task users cannot complete today, or a new capability they ask for                         | Feature, `severity:major`          |
-| 1      | Wrong behavior users notice, or a task they complete only by a detour                        | Defect, `severity:major`           |
-| 0.5    | An edge case, a rare path, or a nicety users would miss                                      | `severity:minor` (functional)      |
-| 0.25   | Cosmetic; or technical work whose effect on users is indirect                                | `severity:nit`, `impact:technical` |
+| Impact | Meaning                                                                                      | Usual label                                                    |
+|--------|----------------------------------------------------------------------------------------------|----------------------------------------------------------------|
+| 3      | Crash, data loss or security hole on a common path; or the capability the product exists for | `severity:blocker`                                             |
+| 2      | A task users cannot complete today, or a new capability they ask for                         | Feature `severity:major`                                       |
+| 1      | Wrong behavior users notice, or a task they complete only by a detour                        | Defect `severity:major`; feature `severity:minor`              |
+| 0.5    | An edge case, a rare path, or a nicety users would miss                                      | Defect `severity:major` on a rare path; feature `severity:nit` |
+| 0.25   | Cosmetic; or technical work whose effect on users is indirect                                | Defect `severity:nit`; `impact:technical`                      |
 
-The label column is a starting point, not the rule: severity scores the consequence of shipping one defect, impact scores the value of the item to the user. RICE's Impact is a magnitude, not the `impact:*` label, which says who pays: that label only marks technical work, scored 0.25, or 0.5 when it prevents regressions in a used area.
+The label column is a starting point, not the rule: severity scores the consequence of shipping one defect, impact scores the value of the item to the user. RICE's Impact is a magnitude, not the `impact:*` label, which says who pays: only `impact:technical` changes the reading, scored 0.25, or 0.5 when it prevents regressions in a used area; `impact:both` is read on its functional effect.
 
 ## 4. Confidence
 
