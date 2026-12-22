@@ -76,7 +76,7 @@ Three rules adjust the level the score gives:
 
 - **Blockers first.** A `severity:blocker` is `priority:p0`, whatever its score.
 - **Prerequisites inherit.** An item that another item needs takes at least that item's priority: an export that a backup depends on is ranked with the backup.
-- **Work together.** Items that touch the same files or the same concept are named as one batch, ranked at the priority of its highest item, so that one change does not rewrite the previous one.
+- **Work together.** Items that touch the same files or the same concept are named as one batch, ranked at the priority of its highest item, which each member's label carries, so that one change does not rewrite the previous one.
 
 A roadmap item has no ticket, so it carries no label: the ranking ([§8](#8-the-ranking)) is where its priority lives.
 
