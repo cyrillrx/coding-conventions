@@ -35,7 +35,7 @@ Impact is what the item changes for each user it reaches.
 
 | Impact | Meaning                                                                                      | Usual label                                                    |
 |--------|----------------------------------------------------------------------------------------------|----------------------------------------------------------------|
-| 3      | Crash, data loss or security hole on a common path; or the capability the product exists for | `severity:blocker`                                             |
+| 3      | Crash, data loss or security hole on a common path; or the capability the product exists for | Defect `severity:blocker`; core feature `severity:major`       |
 | 2      | A task users cannot complete today, or a new capability they ask for                         | Feature `severity:major`                                       |
 | 1      | Wrong behavior users notice, or a task they complete only by a detour                        | Defect `severity:major`; feature `severity:minor`              |
 | 0.5    | An edge case, a rare path, or a nicety users would miss                                      | Defect `severity:major` on a rare path; feature `severity:nit` |
