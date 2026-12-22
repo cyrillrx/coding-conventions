@@ -18,6 +18,8 @@ The last two triage axes have no label: the effect on simplicity only weighs the
 
 No type label either. The title already carries the type as its Conventional Commits prefix (`fix(…)`, `feat(…)`, `refactor(…)`), and a label would repeat it.
 
+A fourth label, `priority:*`, does not come from triage: it ranks the ticket against the whole backlog and the roadmap, and [Backlog Prioritization](backlog-prioritization.md) owns it.
+
 ## 2. Scoring a ticket
 
 - **A follow-up** keeps the scores of the triage that deferred it. Rescore only when the code has moved since.
@@ -29,9 +31,9 @@ A ticket missing any of the three labels has not been triaged yet.
 
 ## 3. Reading the backlog
 
-Order by severity first, then complexity: a `severity:major` `complexity:S` comes before a `severity:major` `complexity:L`, and both before any `severity:minor`. Impact does not change the order; it tells who is waiting on the fix.
+Once the backlog has been ranked, order by `priority:*` label: [Backlog Prioritization](backlog-prioritization.md) weighs these scores against how many users each ticket reaches and against the roadmap. Before a ranking exists, or within one priority level, order by severity first, then complexity: a `severity:major` `complexity:S` comes before a `severity:major` `complexity:L`, and both before any `severity:minor`. Impact does not change the order; it tells who is waiting on the fix.
 
-On GitHub, `label:severity:major label:complexity:S` in the issue search gives the next quick wins.
+On GitHub, `label:priority:p0` in the issue search gives the next items; without a ranking, `label:severity:major label:complexity:S` gives the quick wins.
 
 ## 4. Setting up a repository
 
