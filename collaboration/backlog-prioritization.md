@@ -70,7 +70,7 @@ Scores turn into four priority levels (a score on a boundary takes the higher le
 | `priority:p2` | From 1 to 2 | When the area is next touched     |
 | `priority:p3` | Below 1     | Not planned until something moves |
 
-The thresholds read in tickets: 5 is a sure `S` ticket that half the users meet, even for a cosmetic fix, so p0 gathers the quick wins; 2 is an `M` ticket with an impact of 0.5 on an area half the users meet, at 80 % confidence. A project whose reach scale differs keeps these readings and moves the numbers.
+The thresholds read in tickets at 80 % confidence, the usual one for an estimated reach: an `S` ticket that half the users meet scores above 5 as soon as its impact is above cosmetic, so p0 gathers the quick wins users notice and a cosmetic fix lands in p1; 2 is an `M` ticket with an impact of 0.5 on an area half the users meet.
 
 Three rules adjust the level the score gives:
 
