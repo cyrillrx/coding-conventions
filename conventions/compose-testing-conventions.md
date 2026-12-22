@@ -81,7 +81,6 @@ Wrap that difference in a single `expect` modifier instead of scattering platfor
 expect fun Modifier.exposeTestTags(): Modifier
 
 // androidMain
-@OptIn(ExperimentalComposeUiApi::class) // needed while testTagsAsResourceId is @ExperimentalComposeUiApi
 actual fun Modifier.exposeTestTags(): Modifier = semantics { testTagsAsResourceId = true }
 
 // iosMain: testTag already maps to accessibilityIdentifier
