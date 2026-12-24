@@ -41,7 +41,7 @@ Impact is what the item changes for each user it reaches.
 | 0.5    | An edge case, a rare path, or a nicety users would miss                                      | Defect `severity:major` on a rare path; feature `severity:nit` |
 | 0.25   | Cosmetic; or technical work whose effect on users is indirect                                | Defect `severity:nit`; `impact:technical`                      |
 
-The label column is a starting point, not the rule: severity scores the consequence of shipping one defect, impact scores the value of the item to the user. RICE's Impact is a magnitude, not the `impact:*` label, which says who pays: only `impact:technical` changes the reading, scored 0.25, or 0.5 when it prevents regressions in a used area; `impact:both` is read on its functional effect.
+The label column is a starting point, not the rule: a feature `severity:major` reads 2, or 3 when it is the capability the product exists for. Severity scores the consequence of shipping one defect, impact scores the value of the item to the user. RICE's Impact is a magnitude, not the `impact:*` label, which says who pays: only `impact:technical` changes the reading, scored 0.25, or 0.5 when it prevents regressions in a used area; `impact:both` is read on its functional effect.
 
 ## 4. Confidence
 
