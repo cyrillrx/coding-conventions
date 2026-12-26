@@ -48,7 +48,7 @@ Rank the project's open tickets and open roadmap items on one score, following [
 ### Step 1: Read the inputs
 
 - **Pin the revision.** Read every file at the ranked revision above (`git cat-file -p <sha>:<path>`), never from the working tree. If the default branch reads "unresolved", ask the user to run `git remote set-head origin --auto`; if it looks stale, ask them to fetch. Never fetch, check out or stash yourself.
-- **The project context**, `docs/prioritization-context.md`. If it is missing, stop: reach cannot be read from the code. Offer to draft it with the user, from what it must hold:
+- **The project context**, `docs/prioritization-context.md`. If it is missing, stop: reach cannot be read from the code. Offer to draft it with the user, from what it must hold; the ranking runs once it is on the default branch:
   - who the users are (end users, testers, the team itself), and how many, roughly;
   - a reach from 0 to 10 for each functional area, and the areas nobody uses today;
   - what weighs on severity in this project, read when its labels are set (for instance, no installed base yet, so local data loss weighs less);
@@ -106,14 +106,14 @@ Read the code a ticket cites before giving it 80 %: a ticket whose defect is alr
 A score on a boundary takes the higher level. Then apply the three rules, in this order:
 
 - **Blockers first.** A `severity:blocker` is `priority:p0`, whatever its score.
-- **Prerequisites inherit.** An item that another item needs takes at least that item's priority. Read the dependencies from the roadmap's "Requires" lines, the PRDs it links and the tickets' bodies.
+- **Prerequisites inherit.** An item that another item needs takes at least that item's priority. Read the dependencies from the roadmap, the PRDs it links and the tickets' bodies.
 - **Work together.** Items that touch the same files or the same concept are named as one batch, ranked at the priority of its highest item, which each member's label carries.
 
 A roadmap item carries no label: the ranking is where its priority lives.
 
 ### Step 4: Write the ranking
 
-When the current branch is not the default branch, or there are uncommitted changes, ask the user where to write the ranking rather than adding it to unrelated work. Otherwise write `docs/backlog-priorities.md`, replacing the previous one, in English and following the [documentation conventions](https://github.com/cyrillrx/coding-conventions/blob/main/conventions/docs-conventions.md): no hard wrap, no em dash, aligned tables.
+The default branch is the remote-tracking ref above without its `origin/` prefix: `origin/main` is `main`. When the current branch is not the default branch, or there are uncommitted changes, ask the user where to write the ranking rather than adding it to unrelated work. Otherwise write `docs/backlog-priorities.md`, replacing the previous one, in English and following the [documentation conventions](https://github.com/cyrillrx/coding-conventions/blob/main/conventions/docs-conventions.md): no hard wrap, no em dash, aligned tables.
 
 ```markdown
 # Backlog Priorities
@@ -151,7 +151,7 @@ Once approved:
    gh label create "priority:p3" --color dddddd --description "Not planned until something moves"
    ```
 
-2. For each ranked ticket whose level changed, `gh issue edit <n> --remove-label <old> --add-label <new>`; a ticket with no `priority:*` label yet only gets the new one, and a ticket that leaves the ranking (not triaged, or found already fixed) loses its `priority:*` label.
+2. For each ranked ticket whose `priority:*` label differs from its level, `gh issue edit <n> --remove-label <old> --add-label <new>`, with `--add-label` alone when it has none. A ticket that leaves the ranking (not triaged, or found already fixed) loses its `priority:*` label, except a `severity:blocker`, which keeps `priority:p0`.
 3. Never commit the ranking unless the user asks. With a `/commit` skill, use it.
 
 ## Rules
@@ -159,4 +159,3 @@ Once approved:
 - Never rank a ticket that has not been triaged, and never set its triage labels here.
 - Never set a label before the owner has reviewed the ranking.
 - The score orders items; its absolute value means nothing outside the backlog it was computed on.
-- Between two rankings, a new ticket waits for the next one, after every ranked ticket and without a `priority:*` label, except a `severity:blocker`, which is `priority:p0` at once.
