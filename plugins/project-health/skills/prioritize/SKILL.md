@@ -18,7 +18,6 @@ allowed-tools:
   - Bash(git ls-tree:*)
   - Bash(git rev-parse:*)
   - Bash(git branch --show-current)
-  - Bash(git log -1 --format=%cs refs/remotes/origin/HEAD)
   - Bash(git symbolic-ref --short refs/remotes/origin/HEAD)
   - Bash(gh issue list:*)
   - Bash(gh label list:*)
@@ -35,7 +34,6 @@ Keep them in sync with /sync-plugins.
 
 - Default branch, as its remote-tracking ref: !`git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null || echo "unresolved: ask"`
 - Ranked revision (tip of the default branch, as last fetched): !`git rev-parse --short refs/remotes/origin/HEAD 2>/dev/null || echo "unresolved: ask"`
-- Date of that revision, to judge whether it is stale: !`git log -1 --format=%cs refs/remotes/origin/HEAD 2>/dev/null || echo "unresolved"`
 - Current branch: !`git branch --show-current`
 - Uncommitted changes: !`git status --short`
 - Project context at that revision: !`git ls-tree --name-only refs/remotes/origin/HEAD docs/prioritization-context.md 2>/dev/null | grep . || echo "missing"`
@@ -46,8 +44,8 @@ Rank the project's open tickets and open roadmap items on one score, following [
 
 ### Step 1: Read the inputs
 
-- **Pin the revision.** Read every file at the ranked revision above (`git cat-file -p <sha>:<path>`), never from the working tree. If the default branch reads "unresolved", ask the user to run `git remote set-head origin --auto`; if it looks stale, ask them to fetch. Never fetch, check out or stash yourself.
-- **The project context**, `docs/prioritization-context.md`. If it is missing, stop: reach cannot be read from the code. Offer to draft it with the user, from what it must hold; the ranking runs once it is on the default branch:
+- **Pin the revision.** Read every file at the ranked revision above (`git cat-file -p <sha>:<path>`), never from the working tree. If the default branch reads "unresolved", ask the user to run `git remote set-head origin --auto`. Never fetch, check out or stash yourself.
+- **The project context**, `docs/prioritization-context.md`. If it is missing, ask the user to fetch, then stop if it still is: reach cannot be read from the code. Offer to draft it with the user, from what it must hold; the ranking runs once it is on the default branch:
   - who the users are (end users, testers, the team itself), and how many, roughly;
   - a reach from 0 to 10 for each functional area, and the areas nobody uses today;
   - what weighs on severity in this project, read when its labels are set (for instance, no installed base yet, so local data loss weighs less);
