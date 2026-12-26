@@ -4,7 +4,7 @@
     "name": "cyrillrx"
   },
   "metadata": {
-    "description": "Git workflow and project audit skills, plus coding, Kotlin and Compose conventions, derived from this repository's documentation"
+    "description": "Git workflow, project audit and backlog prioritization skills, plus coding, Kotlin and Compose conventions, derived from this repository's documentation"
   },
   "plugins": [
     {
@@ -30,7 +30,7 @@
     {
       "name": "project-health",
       "source": "./plugins/project-health",
-      "description": "A manual /audit of a project's health: A–E state and effort grades per module and axis, blockers, bugs, debt and obsolescence, gaps to the conventions and a workload estimate, written to docs/audit-YYYY-MM-DD.md"
+      "description": "A manual /audit of a project's health: A–E state and effort grades per module and axis, blockers, bugs, debt and obsolescence, gaps to the conventions and a workload estimate, written to docs/audit-YYYY-MM-DD.md; and a manual /prioritize ranking open tickets and roadmap items together on a RICE score, written to docs/backlog-priorities.md and carried as priority labels"
     }
   ]
 }
