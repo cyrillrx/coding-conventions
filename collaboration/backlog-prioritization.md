@@ -1,61 +1,60 @@
 # Backlog Prioritization
 
-Triage scores a ticket on its own: what it costs to leave, what it costs to fix. It does not say what to do next across a whole backlog, where a cheap fix seen by every user competes with a feature only a few will open, and where roadmap items have no ticket at all. This document ranks both on one scale, RICE, so the next piece of work is the one that brings the most value per day spent.
+Triage scores a ticket on its own: what it costs to leave, what it costs to fix. It does not say what to do next across a whole backlog, where a cheap fix seen by every user competes with a feature only a few will open, and where roadmap items have no ticket at all. This document ranks both on one score, a RICE score whose impact is the triage severity, so the next piece of work is the one that brings the most value per day spent.
 
-It applies to a project's open tickets and to the open items of its roadmap, together. It reuses the [Issue Labels](issue-labels.md) a ticket already carries rather than scoring it twice.
+It applies to a project's open tickets and to the open items of its roadmap, together. It reads the [Issue Labels](issue-labels.md) a ticket already carries as points on its scales, so a ticket is never scored twice.
 
 ## 1. The score
 
 Each item gets four values, and one score:
 
 ```
-Score = Reach × Impact × Confidence / Effort
+Score = Reach × Severity × Confidence / Effort
 ```
 
-| Value      | Question it answers                                   | Scale                                              |
-|------------|-------------------------------------------------------|----------------------------------------------------|
-| Reach      | How many users meet it?                               | 0 to 10, from the project context ([§2](#2-reach)) |
-| Impact     | How much does it change for each of them?             | 3, 2, 1, 0.5, 0.25 ([§3](#3-impact))               |
-| Confidence | How sure are we of the three other values?            | 100 %, 80 %, 50 %, 20 % ([§4](#4-confidence))      |
-| Effort     | How many days does it take, test and review included? | Days ([§5](#5-effort))                             |
+| Value      | Question it answers                                   | Scale                                         |
+|------------|-------------------------------------------------------|-----------------------------------------------|
+| Reach      | How many users meet it?                               | 1 to 10 ([§2](#2-reach))                      |
+| Severity   | How much does it weigh on each of them?               | 3, 2, 1, 0.5 ([§3](#3-severity))              |
+| Confidence | How sure are we of the three other values?            | 100 %, 80 %, 50 %, 20 % ([§4](#4-confidence)) |
+| Effort     | How many days does it take, test and review included? | Days ([§5](#5-effort))                        |
+
+Each value measures one thing: how many users in reach, how much for each of them in severity. An edge case is a low reach, not a low severity.
 
 ## 2. Reach
 
-Reach is the share of active users who meet the item in a release cycle, on a 0 to 10 scale. It is read from the **project context** ([§7](#7-project-context)), which gives a reach per functional area: an item takes the reach of the area it touches, and an item that touches several takes the highest of their reaches. An item's reach never goes below 1, even where its area's is 0: a zero would cancel the score, and the item would never be weighed on its impact and effort.
+Reach is the share of active users who meet the item in a release cycle, from 1 to 10. The **project context** ([§7](#7-project-context)) gives a reach from 0 to 10 per functional area, and that reach is a ceiling: an item takes the share of the area's users who meet it, so a rare path in an area at 8 can read 1 or 2. An item that touches several areas takes the highest of their reaches. An item's reach never goes below 1, even where its area's is 0: a zero would cancel the score, and the item would never be weighed on its severity and effort.
 
-- A **user-facing item** takes the reach of its area.
 - A **new area** (a roadmap phase that does not exist yet) takes the reach its users are expected to have, and its confidence drops to 50 % at most.
-- A **technical item** takes the reach of the area it protects or speeds up: a CI guard on the data every screen reads has the reach of that data. A cleanup that protects no area has a reach of 1.
+- A **technical item** takes the reach of the area it protects or speeds up: a CI guard on the data every screen reads has the reach of that data.
 
-## 3. Impact
+## 3. Severity
 
-Impact is what the item changes for each user it reaches.
+Severity is what the item weighs on each user who meets it. It is read from the `severity:*` label, on the scale of [Code Review Triage](code-review-triage.md#2-severity), with the feature reading of [Issue Labels](issue-labels.md#2-scoring-a-ticket) §2:
 
-| Impact | Meaning                                                                                      | Usual label                                                    |
-|--------|----------------------------------------------------------------------------------------------|----------------------------------------------------------------|
-| 3      | Crash, data loss or security hole on a common path; or the capability the product exists for | Defect `severity:blocker`                                      |
-| 2      | A task users cannot complete today, or a new capability they ask for                         | Feature `severity:major`                                       |
-| 1      | Wrong behavior users notice, or a task they complete only by a detour                        | Defect `severity:major`; feature `severity:minor`              |
-| 0.5    | An edge case, a rare path, or a nicety users would miss                                      | Defect `severity:major` on a rare path; feature `severity:nit` |
-| 0.25   | Cosmetic; or technical work whose effect on users is indirect                                | Defect `severity:nit`; `impact:technical`                      |
+| Label              | Severity |
+|--------------------|----------|
+| `severity:blocker` | 3        |
+| `severity:major`   | 2        |
+| `severity:minor`   | 1        |
+| `severity:nit`     | 0.5      |
 
-The label column is a starting point, not the rule: a feature `severity:major` reads 2, or 3 when it is the capability the product exists for. Severity scores the consequence of shipping one defect, impact scores the value of the item to the user. RICE's Impact is a magnitude, not the `impact:*` label, which says who pays: only `impact:technical` changes the reading, scored 0.25, or 0.5 when it prevents regressions in a used area; `impact:both` is read on its functional effect.
+An `impact:technical` item counts half its severity, since its effect on users is indirect. A roadmap item has no label: it takes the severity it would have as a feature ticket.
 
 ## 4. Confidence
 
 | Confidence | When                                                                                    |
 |------------|-----------------------------------------------------------------------------------------|
-| 100 %      | Reach and impact are measured or observed; effort is known                              |
+| 100 %      | Reach and severity are measured or observed; effort is known                            |
 | 80 %       | A solid estimate: the code was read, the defect reproduced or the scope settled         |
 | 50 %       | A guess: no PRD yet, no measure, an effect not verified                                 |
 | 20 %       | A latent defect that no current data or path triggers, but that nothing prevents either |
 
 ## 5. Effort
 
-Effort is in person-days and covers the test, the review and the verification, not just the edit.
+Effort is in person-days and covers the test, the review and the verification, not just the edit. The `complexity:*` label gives a ticket its default: `S` = 0.25, `M` = 1, `L` = 3. These are above the triage's minutes and hours because a ticket is its own PR, whose review, CI and merge set a floor whatever the edit.
 
-- A **ticket** takes it from its `complexity:*` label: `S` = 0.25, `M` = 1, `L` = 3: these are above the triage's minutes and hours because a ticket is its own PR, whose review, CI and merge set a floor whatever the edit. An `L` that is clearly larger is estimated in days instead.
-- A **roadmap item** has no label: estimate it in days, from its PRD when it has one. Without a PRD, its confidence is 50 % at most.
+An item known better than its label (an `L` clearly larger, a roadmap item with a PRD) is estimated in days directly, on the same scale. A roadmap item without a PRD is estimated too, and its confidence is 50 % at most.
 
 ## 6. From score to priority
 
@@ -68,7 +67,7 @@ Scores turn into four priority levels (a score on a boundary takes the higher le
 | `priority:p2` | From 1 to 2 | When the area is next touched     |
 | `priority:p3` | Below 1     | Not planned until something moves |
 
-The thresholds read in tickets at 80 % confidence, the usual one for an estimated reach: an `S` ticket that half the users meet scores above 5 as soon as its impact is above cosmetic, so p0 gathers the quick wins users notice and a cosmetic fix lands in p1; 2 is an `M` ticket with an impact of 0.5 on an area half the users meet; 1 is an `M` cosmetic ticket on that same area.
+The thresholds read in tickets that half the users meet, at 80 % confidence: an `S` ticket is p0 whatever its severity; an `M` ticket is p0 from `major` and p1 below; an `L` ticket is p1 at `major`, p2 at `minor` and p3 at `nit`.
 
 Three rules adjust the level the score gives:
 
@@ -84,7 +83,7 @@ Reach cannot be read from the code. Each project keeps it in `docs/prioritizatio
 
 - who the users are (end users, testers, the team itself), and how many, roughly;
 - a reach from 0 to 10 for each functional area, and the areas nobody uses today;
-- what weighs on impact in this project (for instance, no installed base yet, so local data loss weighs less);
+- what weighs on severity in this project, read when its labels are set (for instance, no installed base yet, so local data loss weighs less);
 - where the roadmap lives.
 
 The context is updated when usage changes, not at every ranking.
