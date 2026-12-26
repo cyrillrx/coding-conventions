@@ -58,7 +58,7 @@ Marketplace name: **`cyrillrx-conventions`**. Available plugins:
 | `kotlin-conventions`  | - (SessionStart hook)                                                                              | Points every session to the Kotlin conventions; pair it with `coding-conventions` for Clean Code |
 | `compose-conventions` | - (SessionStart hook)                                                                              | Points every session to the Compose UI conventions, and to the desktop distribution conventions for a Desktop target; enable it with `kotlin-conventions` in an app with screens |
 | `coding-conventions`  | - (SessionStart and PostToolUse hooks)                                                             | Loads the general coding conventions into every session, recalls the comment rule when an edit adds comments (a reminder that needs `jq`, and stays silent without it), and points to the documentation conventions when a Markdown file is written |
-| `project-health`      | `/audit`                                                                                           | Graded project health audit, following [Project Audit](collaboration/project-audit.md): state and effort grades, blockers, debt, workload |
+| `project-health`      | `/audit`, `/prioritize`                                                                            | Graded project health audit, following [Project Audit](collaboration/project-audit.md): state and effort grades, blockers, debt, workload; RICE ranking of tickets and roadmap items, following [Backlog Prioritization](collaboration/backlog-prioritization.md), carried as priority labels |
 
 ### Install in a project
 

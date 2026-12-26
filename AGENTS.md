@@ -49,7 +49,7 @@ plugins/                               # Derived plugin skills (regenerate with 
   kotlin-conventions/                  # SessionStart hook pointing to a copy of conventions/kotlin-conventions.md
   compose-conventions/                 # SessionStart hook pointing to copies of the three conventions/compose-*.md, by what is written, and of desktop-distribution-conventions.md for a Desktop target
   coding-conventions/                  # SessionStart hook injecting a copy of conventions/coding-conventions.md; PostToolUse hooks recalling §4 when an edit adds comments and pointing to a copy of docs-conventions.md on Markdown edits
-  project-health/                      # /audit: graded project health report written to docs/audit-YYYY-MM-DD.md
+  project-health/                      # /audit: graded project health report written to docs/audit-YYYY-MM-DD.md; /prioritize: RICE ranking written to docs/backlog-priorities.md, priority labels
 tests/hooks/                           # One test script per plugin hook script
 .claude/skills/
   sync-plugins/                        # Repo-local meta-skill: regenerate plugins from docs
