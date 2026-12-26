@@ -103,7 +103,7 @@ Read the code a ticket cites before giving it 80 %: a ticket whose defect is alr
 | `priority:p2` | From 1 to 2  | When the area is next touched     |
 | `priority:p3` | Below 1      | Not planned until something moves |
 
-A score on a boundary takes the higher level. Then apply the three rules, in this order:
+A score on a boundary takes the higher level. Then apply the three rules:
 
 - **Blockers first.** A `severity:blocker` is `priority:p0`, whatever its score.
 - **Prerequisites inherit.** An item that another item needs takes at least that item's priority. Read the dependencies from the roadmap, the PRDs it links and the tickets' bodies.
@@ -151,11 +151,10 @@ Once approved:
    gh label create "priority:p3" --color dddddd --description "Not planned until something moves"
    ```
 
-2. For each ranked ticket whose `priority:*` label differs from its level, `gh issue edit <n> --remove-label <old> --add-label <new>`, with `--add-label` alone when it has none. A ticket that leaves the ranking (not triaged, or found already fixed) loses its `priority:*` label, except a `severity:blocker`, which keeps `priority:p0`.
+2. For each ranked ticket whose `priority:*` label differs from its level, `gh issue edit <n> --remove-label <old> --add-label <new>`, with `--add-label` alone when it has none. A ticket found already fixed, or not triaged and not a `severity:blocker`, loses its `priority:*` label.
 3. Never commit the ranking unless the user asks. With a `/commit` skill, use it.
 
 ## Rules
 
 - Never rank a ticket that has not been triaged, and never set its triage labels here.
 - Never set a label before the owner has reviewed the ranking.
-- The score orders items; its absolute value means nothing outside the backlog it was computed on.
