@@ -19,8 +19,6 @@ Score = Reach × Impact × Confidence / Effort
 | Confidence | How sure are we of the three other values?            | 100 %, 80 %, 50 %, 20 % ([§4](#4-confidence))      |
 | Effort     | How many days does it take, test and review included? | Days ([§5](#5-effort))                             |
 
-The score orders items; its absolute value means nothing outside the backlog it was computed on.
-
 ## 2. Reach
 
 Reach is the share of active users who meet the item in a release cycle, on a 0 to 10 scale. It is read from the **project context** ([§7](#7-project-context)), which gives a reach per functional area: an item takes the reach of the area it touches, and an item that touches several takes the highest of their reaches. An item's reach never goes below 1, even where its area's is 0: a zero would cancel the score, and the item would never be weighed on its impact and effort.
