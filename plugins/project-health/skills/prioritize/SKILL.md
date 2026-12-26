@@ -51,7 +51,7 @@ Rank the project's open tickets and open roadmap items on one score, following [
   - what weighs on severity in this project, read when its labels are set (for instance, no installed base yet, so local data loss weighs less);
   - where the roadmap lives.
 - **The open tickets**: `gh issue list --state open --limit 500 --json number,title,labels,body`. A ticket missing one of its `severity:*`, `impact:*` or `complexity:*` labels has not been triaged: list it apart, unscored, and point to [Issue Labels](https://github.com/cyrillrx/coding-conventions/blob/main/collaboration/issue-labels.md#2-scoring-a-ticket) §2. Never invent its labels.
-- **The open roadmap items**, from where the context says the roadmap lives. A checked item is done; a section whose items are all checked is skipped.
+- **The open roadmap items**, from where the context says the roadmap lives.
 
 ### Step 2: Score every item
 
