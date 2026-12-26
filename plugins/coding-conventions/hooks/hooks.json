@@ -22,12 +22,12 @@
           {
             "type": "command",
             "if": "Edit(*.md)",
-            "command": "printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"This project follows the documentation conventions in %s/conventions/docs-conventions.md. Read that file in full before writing more Markdown.\"}}' \"${CLAUDE_PLUGIN_ROOT}\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}\"/hooks/markdown-reminder.sh"
           },
           {
             "type": "command",
             "if": "Write(*.md)",
-            "command": "printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"This project follows the documentation conventions in %s/conventions/docs-conventions.md. Read that file in full before writing more Markdown.\"}}' \"${CLAUDE_PLUGIN_ROOT}\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}\"/hooks/markdown-reminder.sh"
           }
         ]
       }
