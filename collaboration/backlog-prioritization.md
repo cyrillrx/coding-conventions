@@ -60,14 +60,14 @@ An item known better than its label (an `L` clearly larger, a roadmap item with 
 
 Scores turn into four priority levels (a score on a boundary takes the higher level), carried as a `priority:*` label on each ticket:
 
-| Label         | Score       | Meaning                           |
-|---------------|-------------|-----------------------------------|
-| `priority:p0` | 5 and above | Next: the most value per day      |
-| `priority:p1` | From 2 to 5 | Soon                              |
-| `priority:p2` | From 1 to 2 | When the area is next touched     |
-| `priority:p3` | Below 1     | Not planned until something moves |
+| Label         | Score        | Meaning                           |
+|---------------|--------------|-----------------------------------|
+| `priority:p0` | 10 and above | Next: the most value per day      |
+| `priority:p1` | From 2 to 10 | Soon                              |
+| `priority:p2` | From 1 to 2  | When the area is next touched     |
+| `priority:p3` | Below 1      | Not planned until something moves |
 
-The thresholds read in tickets that half the users meet, at 80 % confidence: an `S` ticket is p0 whatever its severity; an `M` ticket is p0 from `major` and p1 below; an `L` ticket is p1 at `major`, p2 at `minor` and p3 at `nit`.
+The thresholds read in tickets that half the users meet, at 80 % confidence: an `S` ticket is p0 from `minor` and p1 at `nit`; an `M` ticket is p1 below `blocker`; an `L` ticket is p1 at `major`, p2 at `minor` and p3 at `nit`.
 
 Three rules adjust the level the score gives:
 
