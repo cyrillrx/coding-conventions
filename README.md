@@ -8,7 +8,7 @@ Coding conventions and collaboration guidelines, shared across projects. These d
 - [Code Review Comments](collaboration/code-review-comments.md): emoji legend for review comments, and how to answer them
 - [Code Review Triage](collaboration/code-review-triage.md): turning findings into decisions (severity, impact, complexity, recommendation)
 - [Issue Labels](collaboration/issue-labels.md): carrying the triage scores on every ticket as labels, to order the backlog
-- [Backlog Prioritization](collaboration/backlog-prioritization.md): ranking open tickets and roadmap items together with RICE (reach, impact, confidence, effort), carried as `priority:*` labels
+- [Backlog Prioritization](collaboration/backlog-prioritization.md): ranking open tickets and roadmap items together with RICE (reach, impact, confidence, effort), carried as `priority:*` labels on tickets
 - [Code Review Loop](collaboration/code-review-loop.md): iterating review, triage and fix until a review leaves nothing to fix
 - [Prose Review](collaboration/prose-review.md): reviewing a prose document (ADR, PRD, spec, convention, guide, README, skill file) at the level of what it decides or prescribes, in one pass
 - [Pull Request Descriptions](collaboration/pull-request-descriptions.md): keeping a title and description true to the diff as the branch moves
