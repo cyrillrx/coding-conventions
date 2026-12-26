@@ -147,7 +147,7 @@ Once approved:
    gh label create "priority:p3" --color dddddd --description "Not planned until something moves"
    ```
 
-2. For each ranked ticket whose `priority:*` label differs from its level, `gh issue edit <n> --remove-label <old> --add-label <new>`, with `--add-label` alone when it has none. A ticket found already fixed loses its `priority:*` label, and so does one not triaged, except a `severity:blocker`, which gets `priority:p0`.
+2. For each ranked ticket whose `priority:*` label differs from its level, `gh issue edit <n> --remove-label <old> --add-label <new>`, with `--add-label` alone when it has none. A ticket found already fixed loses its `priority:*` label. One not triaged loses it too, unless it is a `severity:blocker`, which gets `priority:p0`.
 3. Never commit the ranking unless the user asks. With a `/commit` skill, use it.
 
 ## Rules
