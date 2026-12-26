@@ -18,7 +18,6 @@ allowed-tools:
   - Bash(git ls-tree:*)
   - Bash(git rev-parse:*)
   - Bash(git branch --show-current)
-  - Bash(git log -1 --format=%cs refs/remotes/origin/HEAD)
   - Bash(git symbolic-ref --short refs/remotes/origin/HEAD)
   - Bash(gh issue list:*)
   - Bash(gh label list:*)
@@ -35,7 +34,6 @@ Keep them in sync with /sync-plugins.
 
 - Default branch, as its remote-tracking ref: !`git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null || echo "unresolved: ask"`
 - Ranked revision (tip of the default branch, as last fetched): !`git rev-parse --short refs/remotes/origin/HEAD 2>/dev/null || echo "unresolved: ask"`
-- Date of that revision: !`git log -1 --format=%cs refs/remotes/origin/HEAD 2>/dev/null || echo "unresolved"`
 - Current branch: !`git branch --show-current`
 - Uncommitted changes: !`git status --short`
 - Project context at that revision: !`git ls-tree --name-only refs/remotes/origin/HEAD docs/prioritization-context.md 2>/dev/null | grep . || echo "missing"`
@@ -52,8 +50,8 @@ Rank the project's open tickets and open roadmap items on one score, following [
   - a reach from 0 to 10 for each functional area, and the areas nobody uses today;
   - what weighs on severity in this project, read when its labels are set (for instance, no installed base yet, so local data loss weighs less);
   - where the roadmap lives.
-- **The open tickets**: `gh issue list --state open --limit 500 --json number,title,labels,body`. A ticket missing one of its `severity:*`, `impact:*` or `complexity:*` labels has not been triaged: list it apart, unscored, and point to `/git-workflow:triage-findings`. Never invent its labels.
-- **The open roadmap items**, from the file the context names. A checked item is done; a section whose items are all checked is skipped.
+- **The open tickets**: `gh issue list --state open --limit 500 --json number,title,labels,body`. A ticket missing one of its `severity:*`, `impact:*` or `complexity:*` labels has not been triaged: list it apart, unscored, and point to [Issue Labels](https://github.com/cyrillrx/coding-conventions/blob/main/collaboration/issue-labels.md#2-scoring-a-ticket) §2. Never invent its labels.
+- **The open roadmap items**, from where the context says the roadmap lives. A checked item is done; a section whose items are all checked is skipped.
 
 ### Step 2: Score every item
 
@@ -116,7 +114,7 @@ The default branch is the remote-tracking ref above without its `origin/` prefix
 ```markdown
 # Backlog Priorities
 
-> **Ranked revision**: `<sha>` (<date>) on `<default branch>` | **Method**: [Backlog Prioritization](https://github.com/cyrillrx/coding-conventions/blob/main/collaboration/backlog-prioritization.md), reach from [`prioritization-context.md`](prioritization-context.md).
+> **Ranked revision**: `<sha>` on `<default branch>`, <date of the run> | **Method**: [Backlog Prioritization](https://github.com/cyrillrx/coding-conventions/blob/main/collaboration/backlog-prioritization.md), reach from [`prioritization-context.md`](prioritization-context.md).
 
 ## Ranking
 
@@ -129,10 +127,10 @@ The default branch is the remote-tracking ref above without its `origin/` prefix
 
 ## Not ranked
 
-<!-- Tickets not triaged yet, and tickets found already fixed, one line each. Delete the section if empty. -->
+<!-- Tickets not triaged yet, and tickets found already fixed, one line each, with the label change it gets. Delete the section if empty. -->
 ```
 
-The table is ordered by level, then by score within a level. An item is a ticket (`#123 <title>`) or a roadmap item (`Roadmap: <item>`). The note says in a few words what drove the score, a rule that moved its level.
+The table is ordered by level, then by score within a level. An item is a ticket (`#123 <title>`) or a roadmap item (`Roadmap: <item>`). The note says in a few words what drove the score, and any rule that moved its level.
 
 ### Step 5: Review, then label
 
