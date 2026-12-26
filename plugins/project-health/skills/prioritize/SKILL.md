@@ -44,7 +44,7 @@ Rank the project's open tickets and open roadmap items on one score, following [
 
 ### Step 1: Read the inputs
 
-- **Pin the revision.** Read every file at the ranked revision above (`git cat-file -p <sha>:<path>`), never from the working tree. If the default branch reads "unresolved", ask the user to run `git remote set-head origin --auto`; if it looks stale, ask them to fetch. Never fetch, check out or stash yourself.
+- **Pin the revision.** Read every file at the ranked revision above (`git cat-file -p <sha>:<path>`), never from the working tree. If the default branch reads "unresolved", ask the user to run `git remote set-head origin --auto`. Never fetch, check out or stash yourself.
 - **The project context**, `docs/prioritization-context.md`. If it is missing, stop: reach cannot be read from the code. Offer to draft it with the user, from what it must hold; the ranking runs once it is on the default branch:
   - who the users are (end users, testers, the team itself), and how many, roughly;
   - a reach from 0 to 10 for each functional area, and the areas nobody uses today;
@@ -138,7 +138,7 @@ Show the user the ranking: the p0 and p1 items in full, a count per level for th
 
 Once approved:
 
-1. Check with `gh label list` that the four `priority:*` labels exist. Create any that is missing:
+1. Check with `gh label list --limit 500` that the four `priority:*` labels exist. Create any that is missing:
 
    ```bash
    gh label create "priority:p0" --color 000000 --description "Next: the most value per day"
